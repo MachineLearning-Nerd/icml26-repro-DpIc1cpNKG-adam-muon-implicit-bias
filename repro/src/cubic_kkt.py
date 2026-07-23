@@ -68,19 +68,15 @@ def git_sha() -> str:
 def make_constraints() -> tuple[np.ndarray, np.ndarray]:
     """Return A=yX and a disclosed strict feasible separator."""
     rng = np.random.default_rng(260216340)
-    teacher = rng.normal(size=D)
-    teacher *= np.geomspace(0.25, 2.5, D)
+    # Positive dense constraints with strongly differing column scales make
+    # the two norm geometries identifiable: l-infinity can use every
+    # coordinate at the common radius, whereas l2 preferentially uses the
+    # high-scale columns.
+    column_scale = np.geomspace(0.1, 2.5, D)
+    a = rng.lognormal(mean=0.0, sigma=0.35, size=(N, D)) * column_scale[None, :]
+    teacher = np.ones(D)
     teacher /= np.linalg.norm(teacher)
-    a = rng.normal(size=(N, D))
-    a *= np.geomspace(0.35, 2.0, D)[None, :]
-    projection = a @ teacher
-    # Reflect negative examples into the positive teacher half-space, then
-    # enforce a strict geometric margin.  Dense random tangential components
-    # make the l2 and l-infinity reference directions nontrivially different.
-    target_margin = 0.35 + 0.25 * rng.random(N)
-    correction = np.maximum(target_margin - projection, 0.0)
-    a += correction[:, None] * teacher[None, :]
-    if float(np.min(a @ teacher)) < 0.349:
+    if float(np.min(a @ teacher)) <= 0:
         raise RuntimeError("constraint construction lost strict feasibility")
     return a, teacher
 
