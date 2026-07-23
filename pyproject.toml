@@ -1,0 +1,11 @@
+[project]
+name = "adam-muon-implicit-bias-reproduction"
+version = "0.1.0"
+description = "CPU reproduction of arXiv 2602.16340"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "numpy>=2.0,<3",
+]
+
+[tool.uv]
+package = false
