@@ -384,8 +384,11 @@ def algebraic_muon_checks() -> tuple[dict[str, Any], dict[str, Any], dict[str, A
         matrix = rng.normal(size=shape)
         if case == 2:
             matrix[-1] = matrix[0]  # explicit rank deficiency
-        direction = -polar(matrix)
-        nuclear = float(np.linalg.svd(matrix, compute_uv=False).sum())
+        left, singular, right = np.linalg.svd(matrix, full_matrices=False)
+        # Keep the algebraic checker independent of the float32 training
+        # implementation and evaluate the identity at float64 precision.
+        direction = -(left @ right)
+        nuclear = float(singular.sum())
         objective = float(np.sum(matrix * direction))
         spectral = float(np.linalg.norm(direction, ord=2))
         random_best = -math.inf
@@ -666,7 +669,13 @@ def main() -> int:
             folder / "EVAL.md",
             f"# Claim {number} evaluation\n\nVerdict: **{verdicts[number]['verdict']}**\n\n{verdicts[number]['reason']}",
         )
-    csv_write(ARTIFACTS / "claim_6" / "soft_margin.csv", soft_rows)
+    if soft_rows:
+        csv_write(ARTIFACTS / "claim_6" / "soft_margin.csv", soft_rows)
+    else:
+        json_write(
+            ARTIFACTS / "claim_6" / "soft_margin_not_run.json",
+            {"reason": soft_check.get("reason", "soft-margin route did not produce a trajectory")},
+        )
     json_write(ARTIFACTS / "claim_3" / "raw_matrix_identity.json", spectral)
     json_write(ARTIFACTS / "claim_4" / "raw_hybrid_identity.json", hybrid)
 
