@@ -37,8 +37,8 @@ ARTIFACTS = ROOT / ".openresearch" / "artifacts"
 N = 2048
 D = 64
 SEEDS = (17, 29, 43)
-STEPS = 20_000
-LOG_EVERY = 100
+STEPS = 50_000
+LOG_EVERY = 250
 
 
 def write_json(path: Path, value: Any) -> None:
@@ -227,6 +227,46 @@ def loss_gradient(theta: np.ndarray, a: np.ndarray, exponential: bool = False) -
     return loss, gradient, margin
 
 
+def scaled_exponential_gradient(theta: np.ndarray, a: np.ndarray) -> tuple[float, np.ndarray, float, np.ndarray]:
+    """Return log(loss), a scaled gradient, its log scale, and margins.
+
+    The true gradient is ``exp(log_scale) * scaled_gradient``.  This is an
+    exact common-factor representation, so normalized steepest descent is
+    unchanged and optimizer moments can be updated without underflow.
+    """
+    projection = a @ theta
+    margin = projection**3
+    log_weights = -margin
+    log_scale = float(np.max(log_weights))
+    weights = np.exp(log_weights - log_scale)
+    gradient = -(a.T @ (weights * 3.0 * projection * projection))
+    log_loss = log_scale + math.log(float(np.sum(weights)))
+    return log_loss, gradient, log_scale, margin
+
+
+def combine_scaled(
+    old: np.ndarray,
+    old_log_scale: float | None,
+    old_weight: float,
+    new: np.ndarray,
+    new_log_scale: float,
+    new_weight: float,
+) -> tuple[np.ndarray, float]:
+    """Combine two globally scaled vectors without losing their true ratio."""
+    if old_log_scale is None:
+        combined = new.copy()
+        scale = new_log_scale + math.log(new_weight)
+    else:
+        old_term = old_log_scale + math.log(old_weight)
+        new_term = new_log_scale + math.log(new_weight)
+        scale = max(old_term, new_term)
+        combined = math.exp(old_term - scale) * old + math.exp(new_term - scale) * new
+    magnitude = float(np.max(np.abs(combined)))
+    if magnitude == 0:
+        return combined, scale
+    return combined / magnitude, scale + math.log(magnitude)
+
+
 def normalized_direction(theta: np.ndarray, kind: str) -> np.ndarray:
     norm = np.linalg.norm(theta) if kind == "l2" else np.max(np.abs(theta))
     return theta / max(float(norm), 1e-30)
@@ -244,25 +284,30 @@ def train(seed: int, optimizer: str, a: np.ndarray, reference: np.ndarray) -> tu
     rows: list[dict[str, Any]] = []
     snapshot = None
     beta1, beta2 = 0.9, 0.999
-    eta0 = {"ngd": 0.5, "momentum": 0.15, "adam": 0.03}[optimizer]
+    eta0 = {"ngd": 0.05, "momentum": 0.02, "adam": 0.002}[optimizer]
     started = time.perf_counter()
-    initial_gradient_min = math.inf
+    initial_gradient_min_log = math.inf
+    momentum_log_scale: float | None = None
+    second_log_scale: float | None = None
     for step in range(STEPS + 1):
-        loss, gradient, margins = loss_gradient(theta, a)
+        log_loss, gradient, gradient_log_scale, margins = scaled_exponential_gradient(theta, a)
         if step < 25:
-            initial_gradient_min = min(initial_gradient_min, float(np.min(np.abs(gradient))))
+            minimum_scaled = float(np.min(np.abs(gradient)))
+            coordinate_log = -math.inf if minimum_scaled == 0 else gradient_log_scale + math.log(minimum_scaled)
+            initial_gradient_min_log = min(initial_gradient_min_log, coordinate_log)
         if step % LOG_EVERY == 0 or step == STEPS:
             direction = normalized_direction(theta, "linf" if optimizer == "adam" else "l2")
             reference_direction = normalized_direction(reference, "linf" if optimizer == "adam" else "l2")
+            parameter_norm = float(np.max(np.abs(theta))) if optimizer == "adam" else float(np.linalg.norm(theta))
             rows.append(
                 {
                     "seed": seed,
                     "optimizer": optimizer,
                     "step": step,
-                    "loss_sum": loss,
+                    "log_loss_sum": log_loss,
                     "minimum_margin": float(np.min(margins)),
                     "direction_cosine_to_reference": cosine(direction, reference_direction),
-                    "normalized_hard_margin": float(np.min(margins)),
+                    "normalized_hard_margin": float(np.min(margins) / max(parameter_norm**DEGREE, 1e-30)),
                 }
             )
         if step == int(0.8 * STEPS):
@@ -273,14 +318,22 @@ def train(seed: int, optimizer: str, a: np.ndarray, reference: np.ndarray) -> tu
         if optimizer == "ngd":
             theta -= eta * gradient / max(float(np.linalg.norm(gradient)), 1e-30)
         elif optimizer == "momentum":
-            momentum = beta1 * momentum + gradient
+            momentum, momentum_log_scale = combine_scaled(
+                momentum, momentum_log_scale, beta1, gradient, gradient_log_scale, 1.0 - beta1
+            )
             theta -= eta * momentum / max(float(np.linalg.norm(momentum)), 1e-30)
         elif optimizer == "adam":
-            momentum = beta1 * momentum + (1.0 - beta1) * gradient
-            second = beta2 * second + (1.0 - beta2) * gradient * gradient
-            mh = momentum / (1.0 - beta1 ** (step + 1))
-            vh = second / (1.0 - beta2 ** (step + 1))
-            update = np.divide(mh, np.sqrt(vh), out=np.zeros_like(mh), where=vh > 0)
+            momentum, momentum_log_scale = combine_scaled(
+                momentum, momentum_log_scale, beta1, gradient, gradient_log_scale, 1.0 - beta1
+            )
+            second, second_log_scale = combine_scaled(
+                second, second_log_scale, beta2, gradient * gradient, 2.0 * gradient_log_scale, 1.0 - beta2
+            )
+            ratio = np.divide(momentum, np.sqrt(second), out=np.zeros_like(momentum), where=second > 0)
+            assert momentum_log_scale is not None and second_log_scale is not None
+            bias_log = -math.log1p(-(beta1 ** (step + 1))) + 0.5 * math.log1p(-(beta2 ** (step + 1)))
+            common_factor = math.exp(momentum_log_scale - 0.5 * second_log_scale + bias_log)
+            update = common_factor * ratio
             theta -= eta * update
         else:
             raise ValueError(optimizer)
@@ -288,22 +341,23 @@ def train(seed: int, optimizer: str, a: np.ndarray, reference: np.ndarray) -> tu
     norm_kind = "linf" if optimizer == "adam" else "l2"
     direction = normalized_direction(theta, norm_kind)
     ref_direction = normalized_direction(reference, norm_kind)
-    final_loss, final_gradient, final_margins = loss_gradient(theta, a)
+    final_log_loss, final_gradient, final_gradient_log_scale, final_margins = scaled_exponential_gradient(theta, a)
     result = {
         "seed": seed,
         "optimizer": optimizer,
         "steps": STEPS,
         "eta0": eta0,
-        "loss_sum": final_loss,
+        "log_loss_sum": final_log_loss,
         "minimum_margin": float(np.min(final_margins)),
         "direction_cosine_to_reference": cosine(direction, ref_direction),
         "direction_gap_to_reference": 1.0 - cosine(direction, ref_direction),
         "late_direction_cosine": cosine(snapshot, theta),
-        "initial_interval_min_abs_gradient_coordinate": initial_gradient_min,
-        "a1_observed_on_first_25_steps": bool(initial_gradient_min > 0),
+        "initial_interval_min_log_abs_gradient_coordinate": initial_gradient_min_log,
+        "a1_observed_on_first_25_steps": bool(np.isfinite(initial_gradient_min_log)),
         "negative_loss_gradient_cosine_to_theta": cosine(-final_gradient, theta),
         "runtime_seconds": time.perf_counter() - started,
-        "finite": bool(np.isfinite(theta).all() and np.isfinite(final_loss)),
+        "final_gradient_common_log_scale": final_gradient_log_scale,
+        "finite": bool(np.isfinite(theta).all() and np.isfinite(final_log_loss)),
     }
     return result, rows
 
@@ -442,7 +496,7 @@ def main() -> int:
         "dimensions": D,
         "steps": STEPS,
         "model": "f(theta;x)=(x@theta)^3, smooth degree-3 homogeneous cubic neuron",
-        "loss": "summed logistic for convergence; summed exponential for soft-margin route",
+        "loss": "summed exponential, evaluated with exact common-factor log-domain scaling for optimizer trajectories",
         "learning_rate_schedule": "eta0 * (t + 1)^(-0.8)",
     }
     ARTIFACTS.mkdir(parents=True, exist_ok=True)
