@@ -1,0 +1,13 @@
+{
+  "all_negative_controls_passed": true,
+  "independent_checker_passed": true,
+  "runtime_seconds": 175.14225924998755,
+  "verdicts": {
+    "1": "BLOCKED",
+    "2": "BLOCKED",
+    "3": "VERIFIED",
+    "4": "VERIFIED",
+    "5": "BLOCKED",
+    "6": "BLOCKED"
+  }
+}

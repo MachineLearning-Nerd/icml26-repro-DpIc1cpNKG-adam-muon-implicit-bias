@@ -1,0 +1,124 @@
+{
+  "l2": {
+    "duality_gap_bound": 2.048e-06,
+    "history": [
+      {
+        "accepted_step": 1.0,
+        "mu": 1.0,
+        "newton_iterations": 13
+      },
+      {
+        "accepted_step": 1.0,
+        "mu": 0.1,
+        "newton_iterations": 6
+      },
+      {
+        "accepted_step": 1.0,
+        "mu": 0.01,
+        "newton_iterations": 6
+      },
+      {
+        "accepted_step": 1.0,
+        "mu": 0.001,
+        "newton_iterations": 6
+      },
+      {
+        "accepted_step": 0.03125,
+        "mu": 0.0001,
+        "newton_iterations": 7
+      },
+      {
+        "accepted_step": 0.5,
+        "mu": 1e-05,
+        "newton_iterations": 7
+      },
+      {
+        "accepted_step": 1.0,
+        "mu": 1e-06,
+        "newton_iterations": 12
+      },
+      {
+        "accepted_step": 1.0,
+        "mu": 1e-07,
+        "newton_iterations": 10
+      },
+      {
+        "accepted_step": 1.0,
+        "mu": 1e-08,
+        "newton_iterations": 5
+      },
+      {
+        "accepted_step": 1.0,
+        "mu": 1e-09,
+        "newton_iterations": 5
+      }
+    ],
+    "maximum_complementarity": 1.0000000000000003e-09,
+    "minimum_constraint": 1.000000090807339,
+    "objective": 0.010997762775150003,
+    "solver": "independent logarithmic barrier, analytic Newton system",
+    "stationarity_l2": 1.148178816523196e-05,
+    "stationarity_relative": 7.741807322034909e-05
+  },
+  "linf": {
+    "actual_linf_norm": 0.02368493491076063,
+    "duality_gap_bound": 2.176e-06,
+    "epigraph_radius": 0.023684953459668787,
+    "history": [
+      {
+        "accepted_step": 0.5,
+        "mu": 1.0,
+        "newton_iterations": 22
+      },
+      {
+        "accepted_step": 1.0,
+        "mu": 0.1,
+        "newton_iterations": 7
+      },
+      {
+        "accepted_step": 1.0,
+        "mu": 0.01,
+        "newton_iterations": 7
+      },
+      {
+        "accepted_step": 0.25,
+        "mu": 0.001,
+        "newton_iterations": 7
+      },
+      {
+        "accepted_step": 1.0,
+        "mu": 0.0001,
+        "newton_iterations": 7
+      },
+      {
+        "accepted_step": 1.0,
+        "mu": 1e-05,
+        "newton_iterations": 7
+      },
+      {
+        "accepted_step": 1.0,
+        "mu": 1e-06,
+        "newton_iterations": 11
+      },
+      {
+        "accepted_step": 1.0,
+        "mu": 1e-07,
+        "newton_iterations": 7
+      },
+      {
+        "accepted_step": 1.0,
+        "mu": 1e-08,
+        "newton_iterations": 6
+      },
+      {
+        "accepted_step": 1.0,
+        "mu": 1e-09,
+        "newton_iterations": 6
+      }
+    ],
+    "maximum_complementarity": 1.0000000000000003e-09,
+    "minimum_constraint": 1.000000042244505,
+    "solver": "independent epigraph logarithmic barrier, analytic Newton system",
+    "stationarity_l2": 1.0219725841183166e-08
+  }
+}

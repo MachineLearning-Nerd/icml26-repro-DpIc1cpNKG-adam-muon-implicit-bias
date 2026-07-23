@@ -1,0 +1,119 @@
+{
+  "instantiated_contract_passed": false,
+  "reason": "A direct smooth nonlinear instantiation has an independent KKT target and does not yet align across three seeds, but a finite instantiation does not establish the theorem's universally quantified asymptotic conclusion.",
+  "records": [
+    {
+      "a1_observed_on_first_25_steps": true,
+      "direction_cosine_to_reference": 0.9890445351852205,
+      "direction_gap_to_reference": 0.010955464814779492,
+      "eta0": 0.02,
+      "final_gradient_common_log_scale": -129.59492252950122,
+      "finite": true,
+      "initial_interval_min_log_abs_gradient_coordinate": -0.3570786450778317,
+      "late_direction_cosine": 0.999962283098412,
+      "log_loss_sum": -129.12626871267082,
+      "minimum_margin": 129.59492252950122,
+      "negative_loss_gradient_cosine_to_theta": 0.9867668382753204,
+      "optimizer": "momentum",
+      "runtime_seconds": 61.31334287504433,
+      "seed": 17,
+      "steps": 50000
+    },
+    {
+      "a1_observed_on_first_25_steps": true,
+      "direction_cosine_to_reference": 0.990439946901098,
+      "direction_gap_to_reference": 0.009560053098901955,
+      "eta0": 0.02,
+      "final_gradient_common_log_scale": -147.96108703026675,
+      "finite": true,
+      "initial_interval_min_log_abs_gradient_coordinate": 2.2069847774089073,
+      "late_direction_cosine": 0.9999721768208935,
+      "log_loss_sum": -147.44076033195495,
+      "minimum_margin": 147.96108703026675,
+      "negative_loss_gradient_cosine_to_theta": 0.9891562555247894,
+      "optimizer": "momentum",
+      "runtime_seconds": 26.916855874995235,
+      "seed": 29,
+      "steps": 50000
+    },
+    {
+      "a1_observed_on_first_25_steps": true,
+      "direction_cosine_to_reference": 0.9912490246116042,
+      "direction_gap_to_reference": 0.008750975388395754,
+      "eta0": 0.02,
+      "final_gradient_common_log_scale": -133.9573413866917,
+      "finite": true,
+      "initial_interval_min_log_abs_gradient_coordinate": 1.3802331469190867,
+      "late_direction_cosine": 0.9999695539277306,
+      "log_loss_sum": -133.513787094224,
+      "minimum_margin": 133.9573413866917,
+      "negative_loss_gradient_cosine_to_theta": 0.9893422526325482,
+      "optimizer": "momentum",
+      "runtime_seconds": 27.26821408397518,
+      "seed": 43,
+      "steps": 50000
+    }
+  ],
+  "reference_certificate": {
+    "duality_gap_bound": 2.048e-06,
+    "history": [
+      {
+        "accepted_step": 1.0,
+        "mu": 1.0,
+        "newton_iterations": 13
+      },
+      {
+        "accepted_step": 1.0,
+        "mu": 0.1,
+        "newton_iterations": 6
+      },
+      {
+        "accepted_step": 1.0,
+        "mu": 0.01,
+        "newton_iterations": 6
+      },
+      {
+        "accepted_step": 1.0,
+        "mu": 0.001,
+        "newton_iterations": 6
+      },
+      {
+        "accepted_step": 0.03125,
+        "mu": 0.0001,
+        "newton_iterations": 7
+      },
+      {
+        "accepted_step": 0.5,
+        "mu": 1e-05,
+        "newton_iterations": 7
+      },
+      {
+        "accepted_step": 1.0,
+        "mu": 1e-06,
+        "newton_iterations": 12
+      },
+      {
+        "accepted_step": 1.0,
+        "mu": 1e-07,
+        "newton_iterations": 10
+      },
+      {
+        "accepted_step": 1.0,
+        "mu": 1e-08,
+        "newton_iterations": 5
+      },
+      {
+        "accepted_step": 1.0,
+        "mu": 1e-09,
+        "newton_iterations": 5
+      }
+    ],
+    "maximum_complementarity": 1.0000000000000003e-09,
+    "minimum_constraint": 1.000000090807339,
+    "objective": 0.010997762775150003,
+    "solver": "independent logarithmic barrier, analytic Newton system",
+    "stationarity_l2": 1.148178816523196e-05,
+    "stationarity_relative": 7.741807322034909e-05
+  },
+  "verdict": "BLOCKED"
+}

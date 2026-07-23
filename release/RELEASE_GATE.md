@@ -1,9 +1,11 @@
-# Candidate release gate
+# Published release gate
 
 - Previous live judged score: `5/12`
 - Judged Hugging Face revision: `04a010ccd9813fc12c5a8bea933d04c788f72417`
 - Judge head: `04a010ccd9813fc12c5a8bea933d04c788f72417`
 - Candidate target: existing Space `DineshAI/DpIc1cpNKG`
+- Published Hugging Face revision:
+  `23779315b16f0237884d86130960c2fa6e3f0957`
 - Candidate directory:
   `/Users/dineshjinjala/Documents/AllCode/ICMLPapers/OpenSearch/files/icml26-repro-dpic1cpnkg-adam-muon-implicit-bias/project/candidate-hf-2026-07-23`
 - Winning scientific branch: `orx/log-domain-asymptotic-optimizer-continuation`
@@ -35,7 +37,6 @@ self-referential hash.
 
 ## Publication state
 
-Not published. Publication requires one explicit user approval after the
-claim-by-claim forecast is presented. After approval, upload only the exact
-allowlist to `DineshAI/DpIc1cpNKG`, verify the returned Space revision, mark
-the paper awaiting judge, and mirror the exact text paths to `master`.
+Published after explicit approval. The exact downloaded revision contains 214
+files, all 198 uploaded hashes match the candidate, and all 17 judged paths
+remain present. Status: `awaiting_judge`. The live judged score remains 5/12.

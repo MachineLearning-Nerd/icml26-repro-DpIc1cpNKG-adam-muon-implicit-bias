@@ -1,0 +1,20 @@
+{
+  "command": "uv run --frozen python repro/src/verify_ib.py",
+  "cpu_count": 8,
+  "dimensions": 64,
+  "git_sha": "bca7b383c83347c030dc5ed769ef88fa013f21da",
+  "learning_rate_schedule": "eta0 * (t + 1)^(-0.8)",
+  "loss": "summed exponential, evaluated with exact common-factor log-domain scaling for optimizer trajectories",
+  "model": "f(theta;x)=(x@theta)^3, smooth degree-3 homogeneous cubic neuron",
+  "numpy": "2.5.1",
+  "platform": "macOS-26.5.2-arm64-arm-64bit",
+  "processor": "arm",
+  "python": "3.12.11 (main, Aug 18 2025, 19:02:39) [Clang 20.1.4 ]",
+  "samples": 2048,
+  "seeds": [
+    17,
+    29,
+    43
+  ],
+  "steps": 50000
+}

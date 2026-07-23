@@ -1,0 +1,69 @@
+{
+  "identity": {
+    "cases": [
+      {
+        "case": 0,
+        "dual_nuclear_norm": 13.111669502387143,
+        "duality_error": 1.7763568394002505e-15,
+        "minus_inner_product": 13.11166950238714,
+        "random_feasible_best": 4.327172013376908,
+        "shape": [
+          9,
+          5
+        ],
+        "spectral_norm": 1.0000000000000004
+      },
+      {
+        "case": 1,
+        "dual_nuclear_norm": 17.072504103343498,
+        "duality_error": 0.0,
+        "minus_inner_product": 17.072504103343498,
+        "random_feasible_best": 4.763576302670403,
+        "shape": [
+          5,
+          9
+        ],
+        "spectral_norm": 1.0000000000000002
+      },
+      {
+        "case": 2,
+        "dual_nuclear_norm": 12.165934652629648,
+        "duality_error": 3.552713678800501e-15,
+        "minus_inner_product": 12.165934652629645,
+        "random_feasible_best": 3.786096527643006,
+        "shape": [
+          7,
+          7
+        ],
+        "spectral_norm": 1.0
+      },
+      {
+        "case": 3,
+        "dual_nuclear_norm": 9.074852576251178,
+        "duality_error": 1.7763568394002505e-15,
+        "minus_inner_product": 9.07485257625118,
+        "random_feasible_best": 3.8864611158420233,
+        "shape": [
+          8,
+          3
+        ],
+        "spectral_norm": 1.0000000000000004
+      },
+      {
+        "case": 4,
+        "dual_nuclear_norm": 7.841685059308732,
+        "duality_error": 0.0,
+        "minus_inner_product": 7.841685059308732,
+        "random_feasible_best": 3.343502566347768,
+        "shape": [
+          3,
+          8
+        ],
+        "spectral_norm": 1.0000000000000004
+      }
+    ],
+    "passed": true
+  },
+  "reason": "The exact spectral/nuclear polar identity is independently satisfied on genuine matrix blocks.",
+  "verdict": "VERIFIED"
+}

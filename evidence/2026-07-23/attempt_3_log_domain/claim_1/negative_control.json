@@ -1,0 +1,6 @@
+{
+  "expected_outcome": "the wrong norm reference must remain distinguishable",
+  "l2_linf_reference_direction_cosine": 0.7962530965425562,
+  "passed": true,
+  "rejected_as_indistinguishable": true
+}

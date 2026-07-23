@@ -1,0 +1,21 @@
+{
+  "command": "uv run --frozen python repro/src/verify_ib.py",
+  "cpu_count": 8,
+  "git_sha": "7388d5c22ff62979f28ee328e4c87363d6ea0292",
+  "hidden_width": 8,
+  "learning_rate_schedule": "eta0 * (t + 1)^(-0.8)",
+  "mnist_sha256": "731c5ac602752760c8e48fbffcf8c3b850d9dc2a2aedcf2cc48468fc17b673d1",
+  "mnist_url": "https://storage.googleapis.com/tensorflow/tf-keras-datasets/mnist.npz",
+  "model": "one-hidden-layer squared-ReLU without biases; degree-3 homogeneous",
+  "numpy": "2.5.1",
+  "platform": "macOS-26.5.2-arm64-arm-64bit",
+  "processor": "arm",
+  "python": "3.12.11 (main, Aug 18 2025, 19:02:39) [Clang 20.1.4 ]",
+  "sample_count": 2048,
+  "seeds": [
+    17,
+    29,
+    43
+  ],
+  "steps": 700
+}

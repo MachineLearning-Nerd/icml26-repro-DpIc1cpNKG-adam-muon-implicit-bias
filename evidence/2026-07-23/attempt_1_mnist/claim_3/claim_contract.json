@@ -1,0 +1,21 @@
+{
+  "accepted_verdicts": [
+    "VERIFIED",
+    "FALSIFIED",
+    "BLOCKED"
+  ],
+  "anchor": "#S3.Thmtheorem3",
+  "assumptions": [
+    "collection of matrix parameters",
+    "same learning-rate schedule",
+    "Muon polar update"
+  ],
+  "claim": 3,
+  "current_number": "Corollary 3.3",
+  "imported_number": "Corollary 3.4",
+  "paper_html_sha256": "cebe253f9113d1fa18b4e5e91455001f2a1d64260a019385544e232811dc7130",
+  "paper_id": "2602.16340v3",
+  "paper_url": "https://arxiv.org/html/2602.16340v3",
+  "quantifier": "The simultaneous polar updates solve the normalized steepest-descent subproblem.",
+  "title": "Simultaneous matrix Muon is normalized momentum steepest descent for max spectral norm"
+}

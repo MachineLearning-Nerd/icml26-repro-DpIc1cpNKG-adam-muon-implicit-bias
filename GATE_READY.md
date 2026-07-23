@@ -1,1 +1,5 @@
+AWAITING_JUDGE: DpIc1cpNKG@23779315b16f0237884d86130960c2fa6e3f0957
+
+Historical pre-campaign marker:
+
 FULL_GATE_READY: DpIc1cpNKG

@@ -1,0 +1,21 @@
+{
+  "anchor": "#S3.Thmtheorem5",
+  "assumptions": [
+    "M1",
+    "M2",
+    "LR-Adam",
+    "T1",
+    "T2",
+    "A1",
+    "c1 >= c2",
+    "epsilon = 0"
+  ],
+  "claim": 5,
+  "current_number": "Theorem 3.5",
+  "imported_number": "Theorem 3.6",
+  "paper_html_sha256": "cebe253f9113d1fa18b4e5e91455001f2a1d64260a019385544e232811dc7130",
+  "paper_id": "2602.16340v3",
+  "paper_url": "https://arxiv.org/html/2602.16340v3",
+  "quantifier": "Under the assumptions, the directional limit is an l-infinity max-margin KKT direction.",
+  "title": "Adam without a stability constant has l-infinity max-margin implicit bias"
+}

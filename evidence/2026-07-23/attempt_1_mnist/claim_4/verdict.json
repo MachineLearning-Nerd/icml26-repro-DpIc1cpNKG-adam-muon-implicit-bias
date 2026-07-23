@@ -1,0 +1,119 @@
+{
+  "identity": {
+    "cases": [
+      {
+        "case": 0,
+        "duality_error": 3.552713678800501e-15,
+        "joint_dual_norm": 27.862897643735028,
+        "joint_primal_norm": 1.0000000000000004,
+        "minus_inner_product": 27.862897643735025
+      },
+      {
+        "case": 1,
+        "duality_error": 0.0,
+        "joint_dual_norm": 23.917315924193453,
+        "joint_primal_norm": 1.0000000000000002,
+        "minus_inner_product": 23.917315924193453
+      },
+      {
+        "case": 2,
+        "duality_error": 3.552713678800501e-15,
+        "joint_dual_norm": 19.78290606720232,
+        "joint_primal_norm": 1.0,
+        "minus_inner_product": 19.782906067202315
+      },
+      {
+        "case": 3,
+        "duality_error": 3.552713678800501e-15,
+        "joint_dual_norm": 16.180397198033276,
+        "joint_primal_norm": 1.0000000000000004,
+        "minus_inner_product": 16.18039719803328
+      },
+      {
+        "case": 4,
+        "duality_error": 0.0,
+        "joint_dual_norm": 18.253595680181014,
+        "joint_primal_norm": 1.0000000000000004,
+        "minus_inner_product": 18.253595680181014
+      }
+    ],
+    "passed": true
+  },
+  "negative_control": {
+    "cases": [
+      {
+        "case": 0,
+        "elementwise_sign_spectral_norm": 4.734406304673161,
+        "incorrectly_feasible": false
+      },
+      {
+        "case": 1,
+        "elementwise_sign_spectral_norm": 3.868711258269641,
+        "incorrectly_feasible": false
+      },
+      {
+        "case": 2,
+        "elementwise_sign_spectral_norm": 4.098487288676658,
+        "incorrectly_feasible": false
+      },
+      {
+        "case": 3,
+        "elementwise_sign_spectral_norm": 3.2906575520321457,
+        "incorrectly_feasible": false
+      },
+      {
+        "case": 4,
+        "elementwise_sign_spectral_norm": 3.669346210857972,
+        "incorrectly_feasible": false
+      }
+    ],
+    "expected_outcome": "elementwise sign is rejected as a matrix Muon direction",
+    "passed": true
+  },
+  "reason": "Separate matrix-polar plus vector-sign experiment verifies the product max-norm primal-dual identity.",
+  "training_records": [
+    {
+      "direction_cosine_80_to_100_pct": 0.9998666332628201,
+      "eta0": 0.003,
+      "finite": true,
+      "gradient_l2": 40.21731778920547,
+      "loss_sum": 1418.1706839203835,
+      "min_margin": -0.005652239546179771,
+      "norm": "hybrid",
+      "normalized_margin": -36.805616547890395,
+      "optimizer": "hybrid",
+      "runtime_seconds": 5.977722542011179,
+      "seed": 17,
+      "steps": 700
+    },
+    {
+      "direction_cosine_80_to_100_pct": 0.9998376990850355,
+      "eta0": 0.003,
+      "finite": true,
+      "gradient_l2": 39.4129864423414,
+      "loss_sum": 1418.1564956307411,
+      "min_margin": -0.002591740805655718,
+      "norm": "hybrid",
+      "normalized_margin": -25.11351225285968,
+      "optimizer": "hybrid",
+      "runtime_seconds": 5.01341220800532,
+      "seed": 29,
+      "steps": 700
+    },
+    {
+      "direction_cosine_80_to_100_pct": 0.9998634214315439,
+      "eta0": 0.003,
+      "finite": true,
+      "gradient_l2": 37.82048510186634,
+      "loss_sum": 1418.2492253184319,
+      "min_margin": -0.003612708766013384,
+      "norm": "hybrid",
+      "normalized_margin": -36.653476027759574,
+      "optimizer": "hybrid",
+      "runtime_seconds": 11.53926795796724,
+      "seed": 43,
+      "steps": 700
+    }
+  ],
+  "verdict": "VERIFIED"
+}

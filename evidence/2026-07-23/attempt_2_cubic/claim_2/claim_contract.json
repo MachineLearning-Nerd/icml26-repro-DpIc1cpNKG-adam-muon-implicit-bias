@@ -1,0 +1,18 @@
+{
+  "anchor": "#S3.Thmtheorem2",
+  "assumptions": [
+    "M1",
+    "M2",
+    "LR-MSD",
+    "T1",
+    "T2"
+  ],
+  "claim": 2,
+  "current_number": "Theorem 3.2",
+  "imported_number": "Theorem 3.3",
+  "paper_html_sha256": "cebe253f9113d1fa18b4e5e91455001f2a1d64260a019385544e232811dc7130",
+  "paper_id": "2602.16340v3",
+  "paper_url": "https://arxiv.org/html/2602.16340v3",
+  "quantifier": "Under the assumptions, the directional limit is the direction of a KKT point.",
+  "title": "Momentum steepest descent converges directionally to a max-margin KKT point"
+}

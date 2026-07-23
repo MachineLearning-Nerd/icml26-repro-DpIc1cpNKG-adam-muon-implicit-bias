@@ -1,0 +1,16 @@
+{
+  "anchor": "#S3.Thmtheorem4",
+  "assumptions": [
+    "matrix blocks use Muon",
+    "vector block uses Signum",
+    "same schedule"
+  ],
+  "claim": 4,
+  "current_number": "Corollary 3.4",
+  "imported_number": "Corollary 3.5",
+  "paper_html_sha256": "cebe253f9113d1fa18b4e5e91455001f2a1d64260a019385544e232811dc7130",
+  "paper_id": "2602.16340v3",
+  "paper_url": "https://arxiv.org/html/2602.16340v3",
+  "quantifier": "The joint update solves the normalized steepest-descent subproblem for the product max norm.",
+  "title": "Muon-Signum is normalized momentum steepest descent for max of spectral and infinity norms"
+}

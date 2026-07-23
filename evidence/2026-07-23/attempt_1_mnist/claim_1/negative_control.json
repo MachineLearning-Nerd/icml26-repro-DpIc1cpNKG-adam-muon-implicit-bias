@@ -1,0 +1,5 @@
+{
+  "expected_outcome": "finite runs are not promoted to asymptotic proofs",
+  "observed_verdict": "BLOCKED",
+  "passed": true
+}

@@ -1,0 +1,94 @@
+{
+  "schema_version": 1,
+  "title": "Repro - The Implicit Bias of Adam and Muon on Smooth Homogeneous Networks",
+  "emoji": "🎯",
+  "space_id": "DineshAI/DpIc1cpNKG",
+  "paper": null,
+  "tags": [
+    "icml2026-repro",
+    "paper-DpIc1cpNKG"
+  ],
+  "updated_at": "2026-07-23T16:30:00+00:00",
+  "root": {
+    "slug": "index",
+    "title": "Repro - The Implicit Bias of Adam and Muon on Smooth Homogeneous Networks",
+    "file": "pages/index.md",
+    "children": [
+      {
+        "slug": "overview",
+        "title": "Overview",
+        "file": "pages/overview/page.md",
+        "children": []
+      },
+      {
+        "slug": "claims",
+        "title": "Claims",
+        "file": "pages/claims/page.md",
+        "children": []
+      },
+      {
+        "slug": "evidence",
+        "title": "Evidence",
+        "file": "pages/evidence/page.md",
+        "children": []
+      },
+      {
+        "slug": "verification-run",
+        "title": "Verification run",
+        "file": "pages/verification-run/page.md",
+        "children": []
+      },
+      {
+        "slug": "conclusion",
+        "title": "Conclusion",
+        "file": "pages/conclusion/page.md",
+        "children": []
+      },
+      {
+        "slug": "campaign-2026-07-23",
+        "title": "2026-07-23 claim-by-claim campaign",
+        "file": "pages/campaign-2026-07-23/page.md",
+        "children": [
+          {
+            "slug": "campaign-claim-1",
+            "title": "Claim 1 — normalized SD",
+            "file": "pages/campaign-2026-07-23/claim-1/page.md",
+            "children": []
+          },
+          {
+            "slug": "campaign-claim-2",
+            "title": "Claim 2 — momentum SD",
+            "file": "pages/campaign-2026-07-23/claim-2/page.md",
+            "children": []
+          },
+          {
+            "slug": "campaign-claim-3",
+            "title": "Claim 3 — matrix Muon",
+            "file": "pages/campaign-2026-07-23/claim-3/page.md",
+            "children": []
+          },
+          {
+            "slug": "campaign-claim-4",
+            "title": "Claim 4 — Muon–Signum",
+            "file": "pages/campaign-2026-07-23/claim-4/page.md",
+            "children": []
+          },
+          {
+            "slug": "campaign-claim-5",
+            "title": "Claim 5 — Adam",
+            "file": "pages/campaign-2026-07-23/claim-5/page.md",
+            "children": []
+          },
+          {
+            "slug": "campaign-claim-6",
+            "title": "Claim 6 — soft margin",
+            "file": "pages/campaign-2026-07-23/claim-6/page.md",
+            "children": []
+          }
+        ]
+      }
+    ]
+  },
+  "agent_view_tokens": 1443,
+  "revision": "20260723-candidate-1"
+}

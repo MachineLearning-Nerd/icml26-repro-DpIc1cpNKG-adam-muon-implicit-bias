@@ -1,0 +1,40 @@
+{
+  "cases": [
+    {
+      "case": 0,
+      "duality_error": 3.552713678800501e-15,
+      "joint_dual_norm": 27.862897643735028,
+      "joint_primal_norm": 1.0000000000000004,
+      "minus_inner_product": 27.862897643735025
+    },
+    {
+      "case": 1,
+      "duality_error": 0.0,
+      "joint_dual_norm": 23.917315924193453,
+      "joint_primal_norm": 1.0000000000000002,
+      "minus_inner_product": 23.917315924193453
+    },
+    {
+      "case": 2,
+      "duality_error": 3.552713678800501e-15,
+      "joint_dual_norm": 19.78290606720232,
+      "joint_primal_norm": 1.0,
+      "minus_inner_product": 19.782906067202315
+    },
+    {
+      "case": 3,
+      "duality_error": 3.552713678800501e-15,
+      "joint_dual_norm": 16.180397198033276,
+      "joint_primal_norm": 1.0000000000000004,
+      "minus_inner_product": 16.18039719803328
+    },
+    {
+      "case": 4,
+      "duality_error": 0.0,
+      "joint_dual_norm": 18.253595680181014,
+      "joint_primal_norm": 1.0000000000000004,
+      "minus_inner_product": 18.253595680181014
+    }
+  ],
+  "passed": true
+}

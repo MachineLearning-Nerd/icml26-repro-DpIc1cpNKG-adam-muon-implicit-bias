@@ -4,8 +4,9 @@
 
 This repository reproduces six theoretical claims from [*The Implicit Bias of
 Adam and Muon on Smooth Homogeneous Neural Networks*](https://arxiv.org/abs/2602.16340)
-claim by claim. The live judge baseline is **5/12**; no new score is claimed
-until a candidate Hugging Face revision is approved, published, and judged.
+claim by claim. The evidence package is published at Hugging Face revision
+[`23779315b16f0237884d86130960c2fa6e3f0957`](https://huggingface.co/spaces/DineshAI/DpIc1cpNKG/commit/23779315b16f0237884d86130960c2fa6e3f0957)
+and is awaiting judge. The live score remains **5/12**; no increase is claimed.
 
 The strongest completed run used a smooth degree-3 homogeneous cubic network,
 2,048 constraints, 64 parameters, three seeds, independently certified
@@ -44,8 +45,8 @@ Every formal node inherited the exact same command:
 | [`orx/paper-scale-mnist-harness-3-seed-feasibility`](https://github.com/MachineLearning-Nerd/icml26-repro-DpIc1cpNKG-adam-muon-implicit-bias/tree/orx/paper-scale-mnist-harness-3-seed-feasibility) | Replace vectors with MNIST squared-ReLU matrices and a separate hybrid | `uv run --frozen python repro/src/verify_ib.py` | Claims 3–4 identities verified; width 8 did not separate, so other claims blocked | local CPU, 3 m 02 s |
 | [`orx/nonlinear-cubic-network-with-independent-kkt-ref`](https://github.com/MachineLearning-Nerd/icml26-repro-DpIc1cpNKG-adam-muon-implicit-bias/tree/orx/nonlinear-cubic-network-with-independent-kkt-ref) | Add independently certified norm-specific KKT references | `uv run --frozen python repro/src/verify_ib.py` | Claim 6 verified; ordinary arithmetic froze before the 0.995 KKT cutoff | local CPU, 2 m 56 s |
 | [`orx/log-domain-asymptotic-optimizer-continuation`](https://github.com/MachineLearning-Nerd/icml26-repro-DpIc1cpNKG-adam-muon-implicit-bias/tree/orx/log-domain-asymptotic-optimizer-continuation) | Preserve exact moment ratios after exponential-loss underflow | `uv run --frozen python repro/src/verify_ib.py` | Winning scientific run: Claims 3, 4, 6 verified; Claim 1 instantiated check passes | local CPU, 7 m 16 s |
-| [`orx/cumulative-release-evidence-package`](https://github.com/MachineLearning-Nerd/icml26-repro-DpIc1cpNKG-adam-muon-implicit-bias/tree/orx/cumulative-release-evidence-package) | Additive evidence, report, notebook, and release manifests | Not run as an experiment (publication surface) | Candidate only; publication requires explicit approval | none |
-| `master` | Public landing page after an approved release | Not run as an experiment (publication surface) | No candidate changes published yet | none |
+| [`orx/cumulative-release-evidence-package`](https://github.com/MachineLearning-Nerd/icml26-repro-DpIc1cpNKG-adam-muon-implicit-bias/tree/orx/cumulative-release-evidence-package) | Additive evidence, report, notebook, and release manifests | Not run as an experiment (publication surface) | Published to the existing Space; awaiting judge | none |
+| `master` | Public landing page | Not run as an experiment (publication surface) | Mirrors the approved text evidence and report | none |
 
 ## Reproduce
 

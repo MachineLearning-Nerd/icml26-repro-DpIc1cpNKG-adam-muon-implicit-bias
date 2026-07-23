@@ -1,0 +1,53 @@
+{
+  "all_direction_cosines_above_0.99": true,
+  "all_finite": true,
+  "all_separating": false,
+  "norm": "l2",
+  "optimizer": "momentum",
+  "reason": "This finite three-seed feasibility run audits the theorem assumptions and directional diagnostics, but cannot establish a universal asymptotic KKT statement. It also has fewer than the paper's ten seeds.",
+  "records": [
+    {
+      "direction_cosine_80_to_100_pct": 0.9956364357719937,
+      "eta0": 0.3,
+      "finite": true,
+      "gradient_l2": 258.83636061532246,
+      "loss_sum": 534.5136762624593,
+      "min_margin": -9.072724342346191,
+      "norm": "l2",
+      "normalized_margin": -0.5850482057351899,
+      "optimizer": "momentum",
+      "runtime_seconds": 4.2435707920230925,
+      "seed": 17,
+      "steps": 700
+    },
+    {
+      "direction_cosine_80_to_100_pct": 0.9970713478181507,
+      "eta0": 0.3,
+      "finite": true,
+      "gradient_l2": 163.2202238474795,
+      "loss_sum": 275.35125836281435,
+      "min_margin": -4.824093341827393,
+      "norm": "l2",
+      "normalized_margin": -0.28894163522036,
+      "optimizer": "momentum",
+      "runtime_seconds": 11.989850249956362,
+      "seed": 29,
+      "steps": 700
+    },
+    {
+      "direction_cosine_80_to_100_pct": 0.9976528279785063,
+      "eta0": 0.3,
+      "finite": true,
+      "gradient_l2": 143.02289133324825,
+      "loss_sum": 287.0898843798987,
+      "min_margin": -3.6044652462005615,
+      "norm": "l2",
+      "normalized_margin": -0.18751636231594107,
+      "optimizer": "momentum",
+      "runtime_seconds": 4.628927124955226,
+      "seed": 43,
+      "steps": 700
+    }
+  ],
+  "verdict": "BLOCKED"
+}
