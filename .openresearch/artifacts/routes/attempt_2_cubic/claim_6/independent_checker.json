@@ -1,0 +1,7 @@
+{
+  "all_500_sampled_steps_nondecreasing": true,
+  "dt": 0.0001,
+  "initial_loss_below_one": true,
+  "minimum_analytic_log_soft_margin_derivative": 3.4239264069113666,
+  "passed": true
+}

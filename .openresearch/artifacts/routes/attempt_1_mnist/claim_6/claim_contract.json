@@ -1,0 +1,22 @@
+{
+  "accepted_verdicts": [
+    "VERIFIED",
+    "FALSIFIED",
+    "BLOCKED"
+  ],
+  "anchor": "#A3.Thmtheorem9",
+  "assumptions": [
+    "M1-Weak",
+    "M2",
+    "R1: loss < 1",
+    "LR-NSD"
+  ],
+  "claim": 6,
+  "current_number": "Appendix Theorem C.9",
+  "imported_number": "Theorem 3.1",
+  "paper_html_sha256": "cebe253f9113d1fa18b4e5e91455001f2a1d64260a019385544e232811dc7130",
+  "paper_id": "2602.16340v3",
+  "paper_url": "https://arxiv.org/html/2602.16340v3",
+  "quantifier": "The soft margin is nondecreasing for all continuous times after t0.",
+  "title": "The normalized-steepest-descent soft margin is nondecreasing"
+}

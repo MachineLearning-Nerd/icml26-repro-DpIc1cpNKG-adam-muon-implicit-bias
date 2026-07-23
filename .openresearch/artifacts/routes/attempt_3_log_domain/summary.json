@@ -1,0 +1,17 @@
+{
+  "all_negative_controls_passed": true,
+  "instantiated_contracts": {
+    "1": true,
+    "2": false,
+    "5": false
+  },
+  "runtime_seconds": 436.19140008301474,
+  "verdicts": {
+    "1": "BLOCKED",
+    "2": "BLOCKED",
+    "3": "VERIFIED",
+    "4": "VERIFIED",
+    "5": "BLOCKED",
+    "6": "VERIFIED"
+  }
+}

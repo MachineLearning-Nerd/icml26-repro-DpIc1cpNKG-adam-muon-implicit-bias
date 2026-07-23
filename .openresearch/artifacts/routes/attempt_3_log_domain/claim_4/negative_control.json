@@ -1,0 +1,31 @@
+{
+  "cases": [
+    {
+      "case": 0,
+      "elementwise_sign_spectral_norm": 4.734406304673161,
+      "incorrectly_feasible": false
+    },
+    {
+      "case": 1,
+      "elementwise_sign_spectral_norm": 3.868711258269641,
+      "incorrectly_feasible": false
+    },
+    {
+      "case": 2,
+      "elementwise_sign_spectral_norm": 4.098487288676658,
+      "incorrectly_feasible": false
+    },
+    {
+      "case": 3,
+      "elementwise_sign_spectral_norm": 3.2906575520321457,
+      "incorrectly_feasible": false
+    },
+    {
+      "case": 4,
+      "elementwise_sign_spectral_norm": 3.669346210857972,
+      "incorrectly_feasible": false
+    }
+  ],
+  "expected_outcome": "elementwise sign is rejected as a matrix Muon direction",
+  "passed": true
+}

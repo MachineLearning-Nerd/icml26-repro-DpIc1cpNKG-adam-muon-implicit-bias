@@ -1,0 +1,5 @@
+{
+  "analytic_log_soft_margin_derivative": -3.4239264069113666,
+  "expected_outcome": "reversed gradient-flow direction is rejected",
+  "passed": true
+}
