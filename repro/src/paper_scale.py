@@ -346,9 +346,12 @@ def train(seed: int, optimizer: str, x: np.ndarray, y: np.ndarray) -> tuple[dict
 
 def finite_difference_check() -> dict[str, Any]:
     rng = np.random.default_rng(90210)
-    x = rng.normal(size=(7, 5)).astype(np.float32)
-    y = np.where(rng.normal(size=7) > 0, 1.0, -1.0).astype(np.float32)
-    p = Params(rng.normal(size=(3, 5)).astype(np.float32) * 0.1, rng.normal(size=3).astype(np.float32) * 0.1)
+    # Keep this checker in float64: a small central difference in float32 is
+    # dominated by subtraction cancellation and is not an independent accuracy
+    # test of the analytic gradient.
+    x = rng.normal(size=(7, 5))
+    y = np.where(rng.normal(size=7) > 0, 1.0, -1.0)
+    p = Params(rng.normal(size=(3, 5)) * 0.1, rng.normal(size=3) * 0.1)
     _, _, g = forward_grad(p, x, y)
     analytical = flatten(g)
     numerical = np.zeros_like(analytical)
@@ -359,8 +362,8 @@ def finite_difference_check() -> dict[str, Any]:
         plus[i] += eps
         minus[i] -= eps
         split = p.w.size
-        pp = Params(plus[:split].reshape(p.w.shape).astype(np.float32), plus[split:].astype(np.float32))
-        pm = Params(minus[:split].reshape(p.w.shape).astype(np.float32), minus[split:].astype(np.float32))
+        pp = Params(plus[:split].reshape(p.w.shape), plus[split:])
+        pm = Params(minus[:split].reshape(p.w.shape), minus[split:])
         lp = forward_grad(pp, x, y)[0]
         lm = forward_grad(pm, x, y)[0]
         numerical[i] = (lp - lm) / (2 * eps)
