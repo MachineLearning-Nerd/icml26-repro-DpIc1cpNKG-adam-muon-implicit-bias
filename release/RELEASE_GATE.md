@@ -8,8 +8,9 @@
   `23779315b16f0237884d86130960c2fa6e3f0957`
 - Candidate directory:
   `/Users/dineshjinjala/Documents/AllCode/ICMLPapers/OpenSearch/files/icml26-repro-dpic1cpnkg-adam-muon-implicit-bias/project/candidate-hf-2026-07-23`
-- Winning scientific branch: `orx/log-domain-asymptotic-optimizer-continuation`
-- Winning scientific Git SHA: `bca7b383c83347c030dc5ed769ef88fa013f21da`
+- Winning scientific branch after cleanup: `research/log-domain-optimizer`
+- Winning scientific branch before cleanup: `orx/log-domain-asymptotic-optimizer-continuation`
+- Winning scientific Git SHA before identity normalization: `bca7b383c83347c030dc5ed769ef88fa013f21da`
 - Winning run: `9584df95-f839-453d-a6fb-64f3fc33c034`
 - Fixed command: `uv run --frozen python repro/src/verify_ib.py`
 

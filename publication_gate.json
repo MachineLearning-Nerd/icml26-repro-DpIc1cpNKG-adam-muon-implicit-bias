@@ -1,14 +1,33 @@
 {
-  "paper": "DpIc1cpNKG",
+  "repository": "MachineLearning-Nerd/icml26-adam-muon-implicit-bias",
+  "paper_title": "The Implicit Bias of Adam and Muon on Smooth Homogeneous Neural Networks",
+  "paper_arxiv": "2602.16340v3",
+  "paper_openreview": "DpIc1cpNKG",
+  "authors": [
+    "Eitan Gronich",
+    "Gal Vardi"
+  ],
+  "status": "VERIFIED_SCOPED_WITH_THREE_BLOCKED_UNIVERSAL_CLAIMS",
   "tests_passed": true,
-  "publication_gate_passed": true,
+  "evidence_release_gate_passed": true,
+  "publication_gate_passed": false,
+  "claims_total": 6,
   "claims_verified": 3,
   "claims_blocked": 3,
-  "claims_total": 6,
-  "arxiv": "2602.16340",
-  "publication_status": "awaiting_judge",
+  "claim_status": {
+    "claim_1": "BLOCKED",
+    "claim_2": "BLOCKED",
+    "claim_3": "VERIFIED_SCOPED",
+    "claim_4": "VERIFIED_SCOPED",
+    "claim_5": "BLOCKED",
+    "claim_6": "VERIFIED_SCOPED"
+  },
+  "authoritative_evidence": ".openresearch/artifacts/routes/attempt_3_log_domain",
+  "source_html_sha256": "cebe253f9113d1fa18b4e5e91455001f2a1d64260a019385544e232811dc7130",
   "published_space": "DineshAI/DpIc1cpNKG",
   "published_hf_revision": "23779315b16f0237884d86130960c2fa6e3f0957",
+  "publication_status": "awaiting_judge",
   "live_judged_score": "5/12",
-  "conservative_projected_score": "8-9/12"
+  "score_increase_claimed": false,
+  "winning_pre_cleanup_commit": "bca7b383c83347c030dc5ed769ef88fa013f21da"
 }

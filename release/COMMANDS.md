@@ -18,7 +18,7 @@ orx project view 9b4a7195-49f1-435f-a53d-da234fb77271
 orx runs 9b4a7195-49f1-435f-a53d-da234fb77271
 git branch -a
 git rev-parse HEAD
-git rev-parse origin/master
+git rev-parse origin/main
 git status --short
 df -h .
 orx lit "The Implicit Bias of Adam and Muon on Smooth Homogeneous Neural Networks"
@@ -80,10 +80,10 @@ uv run --frozen python repro/src/render_evidence_figures.py
 xmllint --noout reports/implicit-bias-reproduction/images/*.svg
 rsvg-convert <figure.svg> -o <preview.png>
 uvx marimo check --strict notebooks/implicit_bias_reproduction.py
-gh repo view MachineLearning-Nerd/icml26-repro-DpIc1cpNKG-adam-muon-implicit-bias --json visibility,url,defaultBranchRef
+gh repo view MachineLearning-Nerd/icml26-adam-muon-implicit-bias --json visibility,url,defaultBranchRef
 jq empty <candidate-dir>/logbook.json
 shasum -a 256 <each-allowlisted-candidate-path>
-git ls-remote origin refs/heads/orx/cumulative-release-evidence-package
+git ls-remote origin refs/heads/release/verified-evidence-package
 ```
 
 All formal experiment nodes used the same inherited command:

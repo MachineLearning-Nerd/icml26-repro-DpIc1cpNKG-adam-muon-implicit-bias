@@ -172,10 +172,10 @@ The accepted local runs were:
 
 | Experiment branch | Purpose | Run | Runtime |
 |---|---|---|---:|
-| `orx/validated-5-of-12-judged-baseline` | Freeze and reproduce the judged baseline | `81994ddb-9183-4d33-a17a-14125a7c69b0` | 10 s |
-| `orx/paper-scale-mnist-harness-3-seed-feasibility` | Paper-data capacity and assumption audit | `449c2e6f-be0d-4bee-b3e1-696a650cf5e8` | 3 m 02 s |
-| `orx/nonlinear-cubic-network-with-independent-kkt-ref` | Independent KKT reference route | `dbf01a5d-9f1a-4895-bd81-bba22b0432a8` | 2 m 56 s |
-| `orx/log-domain-asymptotic-optimizer-continuation` | Underflow-free asymptotic continuation | `9584df95-f839-453d-a6fb-64f3fc33c034` | 7 m 16 s |
+| `research/validated-5-of-12-baseline` | Freeze and reproduce the judged baseline | `81994ddb-9183-4d33-a17a-14125a7c69b0` | 10 s |
+| `research/paper-scale-mnist-feasibility` | Paper-data capacity and assumption audit | `449c2e6f-be0d-4bee-b3e1-696a650cf5e8` | 3 m 02 s |
+| `research/cubic-kkt-references` | Independent KKT reference route | `dbf01a5d-9f1a-4895-bd81-bba22b0432a8` | 2 m 56 s |
+| `research/log-domain-optimizer` | Underflow-free asymptotic continuation | `9584df95-f839-453d-a6fb-64f3fc33c034` | 7 m 16 s |
 
 Accepted runtime was 13 m 24 s of local CPU. Compute cost was $0; no GPU and no
 Hugging Face job were used.
@@ -187,8 +187,8 @@ The earlier two routes are preserved alongside it.
 
 ## Assessment
 
-The strongest honest forecast is an improvement from 5/12 toward 9/12:
-Claims 3, 4, and 6 now directly answer every corresponding judge criticism,
-while the original toy credit for Claims 1, 2, and 5 remains reachable. This
-is a forecast, not a judge result. Publication remains gated on explicit user
-approval and a final additive Space-tree check.
+The evidence release supports Claims 3, 4, and 6 within their declared
+scopes. Claims 1, 2, and 5 remain blocked because finite trajectories do not
+establish their universal asymptotic conclusions. The live score remains 5/12
+until the published candidate receives a new judge evaluation; no forecast is
+presented as a result.
